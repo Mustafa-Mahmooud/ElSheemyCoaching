@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Fix Assistant Error Tests";
+}
+
+<section class="min-h-[70vh] flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-2xl space-y-6">
+        <header>
+            <h1 class="text-3xl font-bold">Fix Assistant Error Tests</h1>
+            <p class="mt-2 text-dark-300">Submit invalid values to create test error events, or trigger a server error. This page is restricted to Admin and Coach accounts.</p>
+        </header>
+
+        @if (ViewData["Result"] is string result)
+        {
+            <div role="status" class="rounded-lg border border-brand-500/30 bg-brand-500/10 p-4 text-white">
+                @result
+            </div>
+        }
+
+        <form asp-action="TestAge" method="post" class="space-y-3 rounded-xl border border-white/10 bg-dark-900/50 p-6">
+            @Html.AntiForgeryToken()
+            <label for="age" class="block font-semibold">Test invalid age</label>
+            <p class="text-sm text-dark-300">Enter text such as <code>Sam</code> instead of a number.</p>
+            <input id="age" name="age" value="@ViewData["Age"]" class="w-full rounded-lg border border-white/10 bg-dark-800 px-4 py-3 text-white" placeholder="Age" />
+            <button type="submit" class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Submit age</button>
+        </form>
+
+        <form asp-action="TestName" method="post" class="space-y-3 rounded-xl border border-white/10 bg-dark-900/50 p-6">
+            @Html.AntiForgeryToken()
+            <label for="name" class="block font-semibold">Test invalid name</label>
+            <p class="text-sm text-dark-300">Enter symbols such as <code>...</code> instead of a name.</p>
+            <input id="name" name="name" value="@ViewData["Name"]" class="w-full rounded-lg border border-white/10 bg-dark-800 px-4 py-3 text-white" placeholder="Name" />
+            <button type="submit" class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Submit name</button>
+        </form>
+
+        <form asp-action="TriggerServerError" method="post" class="rounded-xl border border-red-500/30 bg-red-500/5 p-6">
+            @Html.AntiForgeryToken()
+            <p class="mb-3 text-sm text-dark-300">This intentionally records a server-side test error.</p>
+            <button type="submit" class="rounded-lg bg-red-700 px-5 py-3 font-semibold text-white">Trigger server error</button>
+        </form>
+    </div>
+</section>
