@@ -33,6 +33,8 @@ public class ClientController : Controller
                 .ThenInclude(oi => oi.Program)
             .Include(o => o.DownloadTokens)
             .IgnoreQueryFilters()
+            .AsSplitQuery()
+            .AsNoTracking()
             .Where(o => o.UserId == userId && o.Status == OrderStatus.Paid)
             .OrderByDescending(o => o.CreatedAt)
             .ToListAsync();
