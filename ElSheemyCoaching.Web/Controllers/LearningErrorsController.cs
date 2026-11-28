@@ -50,15 +50,4 @@ public class LearningErrorsController : Controller
         ViewData["Name"] = name;
         return View("Index");
     }
-
-    [HttpPost("server-error")]
-    [ValidateAntiForgeryToken]
-    public IActionResult TriggerServerError()
-    {
-        Sentry.SentrySdk.CaptureException(
-            new InvalidOperationException("Learning test error: manually triggered server failure."));
-        Response.StatusCode = StatusCodes.Status500InternalServerError;
-        ViewData["Result"] = "Test server error reported to Fix Assistant.";
-        return View("Index");
-    }
 }
